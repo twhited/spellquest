@@ -1,21 +1,13 @@
-//
-//  ContentView.swift
-//  SpellQuest
-//
-//  Created by Tommy Whited on 8/27/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var store = ProgressStore()
+    @StateObject private var speech = SpeechManager()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        HomeView()
+            .environmentObject(store)
+            .environmentObject(speech)
     }
 }
 
